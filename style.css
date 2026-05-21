@@ -128,12 +128,20 @@ img {
 }
 
 .hero {
-  min-height: calc(100vh - 74px);
+  min-height: auto;
   display: grid;
-  grid-template-columns: minmax(0, 1.18fr) minmax(320px, 0.82fr);
+  grid-template-columns: minmax(0, 1.02fr) minmax(340px, 0.78fr);
   align-items: center;
-  gap: 54px;
-  padding: 76px 0 52px;
+  gap: 46px;
+  margin-top: 42px;
+  margin-bottom: 40px;
+  padding: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.035)),
+    rgba(8, 17, 31, 0.72);
+  box-shadow: var(--shadow);
 }
 
 .eyebrow {
@@ -152,11 +160,18 @@ p {
   margin-top: 0;
 }
 
+.hero-name {
+  margin: 0 0 16px;
+  color: var(--accent-2);
+  font-size: clamp(1.35rem, 3vw, 2.05rem);
+  font-weight: 800;
+}
+
 h1 {
-  max-width: 780px;
-  margin-bottom: 24px;
-  font-size: clamp(3rem, 7vw, 5.9rem);
-  line-height: 0.95;
+  max-width: 660px;
+  margin-bottom: 22px;
+  font-size: clamp(2.85rem, 5vw, 4.35rem);
+  line-height: 1.04;
   letter-spacing: 0;
 }
 
@@ -173,10 +188,27 @@ h3 {
 }
 
 .hero-text {
-  max-width: 680px;
+  max-width: 650px;
   color: var(--muted);
-  font-size: 1.08rem;
+  font-size: 1.02rem;
   line-height: 1.75;
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.hero-tags span {
+  padding: 10px 13px;
+  border: 1px solid rgba(50, 211, 168, 0.26);
+  border-radius: 8px;
+  background: rgba(50, 211, 168, 0.08);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 800;
 }
 
 .hero-actions,
@@ -219,7 +251,7 @@ h3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 14px;
-  margin-top: 38px;
+  margin-top: 30px;
 }
 
 .hero-stats article,
@@ -234,7 +266,9 @@ h3 {
 }
 
 .hero-stats article {
-  padding: 18px;
+  padding: 16px;
+  box-shadow: none;
+  background: rgba(255, 255, 255, 0.055);
 }
 
 .hero-stats strong {
@@ -250,6 +284,8 @@ h3 {
 
 .hero-visual {
   position: relative;
+  justify-self: end;
+  width: min(100%, 390px);
 }
 
 .profile-card {
@@ -260,13 +296,16 @@ h3 {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04)),
     var(--bg-soft);
-  box-shadow: var(--shadow);
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.28);
 }
 
 .profile-card::before {
   content: "";
   position: absolute;
-  inset: 18px;
+  left: 18px;
+  right: 18px;
+  top: 18px;
+  height: calc(100% - 178px);
   border: 1px solid rgba(255, 255, 255, 0.17);
   border-radius: 8px;
   pointer-events: none;
@@ -274,25 +313,21 @@ h3 {
 
 .profile-card img {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1.05;
   object-fit: cover;
-  object-position: center top;
+  object-position: center 18%;
   background: #142235;
 }
 
-.profile-card div {
-  position: absolute;
-  left: 22px;
-  right: 22px;
-  bottom: 22px;
+.profile-skill-panel {
+  position: relative;
+  margin: 0;
   padding: 18px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: rgba(8, 17, 31, 0.82);
-  backdrop-filter: blur(18px);
+  border-top: 1px solid var(--line);
+  background: rgba(8, 17, 31, 0.9);
 }
 
-.profile-card p {
+.profile-skill-panel p {
   margin-bottom: 8px;
   color: var(--accent);
   font-size: 0.8rem;
@@ -300,10 +335,27 @@ h3 {
   text-transform: uppercase;
 }
 
-.profile-card h2 {
-  margin: 0;
-  font-size: 1.15rem;
+.profile-skill-panel h2 {
+  margin: 0 0 14px;
+  font-size: 1.02rem;
   line-height: 1.35;
+}
+
+.profile-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.profile-skills span {
+  padding: 7px 10px;
+  border: 1px solid rgba(50, 211, 168, 0.28);
+  border-radius: 8px;
+  background: rgba(50, 211, 168, 0.1);
+  color: var(--text);
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1.25;
 }
 
 .intro {
@@ -627,10 +679,12 @@ h3 {
   }
 
   .hero {
-    padding-top: 52px;
+    padding: 28px;
+    margin-top: 24px;
   }
 
   .hero-visual {
+    justify-self: start;
     max-width: 460px;
   }
 
@@ -659,8 +713,12 @@ h3 {
     width: min(100% - 28px, 1120px);
   }
 
+  .hero {
+    padding: 22px;
+  }
+
   h1 {
-    font-size: clamp(2.6rem, 16vw, 4.1rem);
+    font-size: clamp(2.35rem, 12vw, 3.6rem);
   }
 
   .hero-stats {
@@ -671,8 +729,7 @@ h3 {
     grid-template-columns: 1fr;
   }
 
-  .profile-card div {
-    position: static;
+  .profile-skill-panel {
     border-radius: 0;
     border-left: 0;
     border-right: 0;
